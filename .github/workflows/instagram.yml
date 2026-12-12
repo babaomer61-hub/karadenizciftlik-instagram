@@ -36,7 +36,7 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           GH_PAT: ${{ secrets.GH_PAT }}
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_USER_ID: "17841402950069228"
           FORCE_REFRESH: ${{ inputs.force_refresh && '1' || '' }}
         run: python scripts/fetch.py
       - name: Degisiklikleri kaydet
