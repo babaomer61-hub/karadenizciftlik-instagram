@@ -1,7 +1,15 @@
 {
  "username": "karadenizciftlik",
- "updated": "2026-12-12T21:22:23+00:00",
+ "updated": "2026-12-14T14:45:52+00:00",
  "posts": [
+  {
+   "id": "18107431286415872",
+   "type": "VIDEO",
+   "img": "img/18107431286415872.webp",
+   "link": "https://www.instagram.com/reel/Dg630BZBmOR/",
+   "caption": "Kabuğunu kırdık, içine bakın 🌰",
+   "date": "2026-12-14T07:03:28+0000"
+  },
   {
    "id": "18040136456906289",
    "type": "VIDEO",
@@ -57,14 +65,6 @@
    "link": "https://www.instagram.com/p/Dge0B6siM7s/",
    "caption": "🎄 ARALIK KAMPANYASI: Yeni Yıl Sofrası Paketi 4.950 TL yerine 4.350 TL!",
    "date": "2026-12-03T09:31:56+0000"
-  },
-  {
-   "id": "18149789830585618",
-   "type": "CAROUSEL_ALBUM",
-   "img": "img/18149789830585618.webp",
-   "link": "https://www.instagram.com/p/DgdEGygCHi0/",
-   "caption": "❄️ ARALIK KAMPANYASI: Kış Kahvaltısı Paketi 4.400 TL yerine 3.800 TL!",
-   "date": "2026-12-02T17:13:47+0000"
   }
  ]
 }
