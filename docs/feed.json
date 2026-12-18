@@ -1,7 +1,15 @@
 {
  "username": "karadenizciftlik",
- "updated": "2026-12-16T13:44:32+00:00",
+ "updated": "2026-12-18T13:42:26+00:00",
  "posts": [
+  {
+   "id": "17980422108006971",
+   "type": "VIDEO",
+   "img": "img/17980422108006971.webp",
+   "link": "https://www.instagram.com/reel/DhFLFfwIl-q/",
+   "caption": "Bu çuvalın içinde ne var? 🧀",
+   "date": "2026-12-18T07:05:37+0000"
+  },
   {
    "id": "18178722025461235",
    "type": "VIDEO",
@@ -57,14 +65,6 @@
    "link": "https://www.instagram.com/p/DgiNH2SjSHe/",
    "caption": "Karadeniz sofrasının üç vazgeçilmezi 💚 Kuymaklık kolot peyniri, yayıkta yapılan köy tereyağı ve kış yemeklerinin yıldızı İspir fasulyesi; Ar",
    "date": "2026-12-04T17:08:42+0000"
-  },
-  {
-   "id": "18578265919078482",
-   "type": "CAROUSEL_ALBUM",
-   "img": "img/18578265919078482.webp",
-   "link": "https://www.instagram.com/p/DgfoU9LCGOv/",
-   "caption": "🏡 ARALIK KAMPANYASI: Büyük Aile Kış Paketi 7.350 TL yerine 6.650 TL!",
-   "date": "2026-12-03T17:09:29+0000"
   }
  ]
 }
