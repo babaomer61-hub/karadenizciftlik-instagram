@@ -1,7 +1,15 @@
 {
  "username": "karadenizciftlik",
- "updated": "2026-12-18T13:42:26+00:00",
+ "updated": "2026-12-19T13:29:48+00:00",
  "posts": [
+  {
+   "id": "18121588394117987",
+   "type": "VIDEO",
+   "img": "img/18121588394117987.webp",
+   "link": "https://www.instagram.com/reel/DhHvvlFBx_9/",
+   "caption": "Yaylada kuymak yaptık. Manzara mı güzel, tava mı? ⛰️",
+   "date": "2026-12-19T07:03:28+0000"
+  },
   {
    "id": "17980422108006971",
    "type": "VIDEO",
@@ -57,14 +65,6 @@
    "link": "https://www.instagram.com/reel/Dgjsp3wS9--/",
    "caption": "Karadeniz'de sabahlar kuymakla başlar 🌊 Yayık tereyağı, mısır unu ve telli peynir; deniz kenarında, sahanda, sabırla. O meşhur kıvamı siz de",
    "date": "2026-12-05T07:05:01+0000"
-  },
-  {
-   "id": "18651315226000189",
-   "type": "CAROUSEL_ALBUM",
-   "img": "img/18651315226000189.webp",
-   "link": "https://www.instagram.com/p/DgiNH2SjSHe/",
-   "caption": "Karadeniz sofrasının üç vazgeçilmezi 💚 Kuymaklık kolot peyniri, yayıkta yapılan köy tereyağı ve kış yemeklerinin yıldızı İspir fasulyesi; Ar",
-   "date": "2026-12-04T17:08:42+0000"
   }
  ]
 }
