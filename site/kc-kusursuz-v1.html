@@ -74,8 +74,19 @@ body #CerezPopupBox .cerez-desc a{color:#2f6b1b!important;text-decoration:underl
 .kc-kz-ilet{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:18px 0}
 .kc-kz-ilet>div{background:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 4px 16px rgba(60,80,0,.08)}
 .kc-kz-ilet h2{font-size:18px;font-weight:800;color:#2f5d1e;margin:0 0 8px}
+.kc-kz-ilet+p{margin-bottom:18px}
 .kc-kz-ilet p{margin:0;line-height:1.6}
 body .header-mobile-login-buttons{background:#2f5d1e!important;border-color:#2f5d1e!important;color:#fff!important}
+.kc-kz-post{font-size:17px;line-height:1.7}
+.kc-kz-post h2{font-size:24px;margin:28px 0 8px;color:#2f5d1e}
+.kc-kz-post p{margin:0 0 14px}
+.kc-kz-post ul,.kc-kz-post ol{padding:0 0 0 24px!important;margin:0 0 16px!important}
+.kc-kz-post ul>li{list-style:disc outside!important;margin-bottom:5px}
+.kc-kz-post ol>li{margin-bottom:5px}
+.kc-kz-post li::marker{color:#6b8f1a;font-weight:700}
+.kc-kz-post a{color:#2f6b1b;text-decoration:underline}
+.kc-kz-kapak{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:14px;margin:0 0 18px}
+.kc-kz-gizli{display:none!important}
 #kc-kz-bar{display:none}
 @media (min-width:992px) and (max-width:1180px){body #header-changing .navbar-items-link{font-size:12px!important}}
 @media (max-width:991px){
@@ -174,7 +185,14 @@ d.querySelectorAll('#header-changing .navbar-items-link').forEach(function(a){if
 var m=g('#new-mobile-window');if(m&&!m.querySelector('.kc-kz-mt')){var s=m.querySelectorAll('a.new-mobile-window-line-a'),y=null;s.forEach(function(a){if(/yoresel-urunler$/.test(a.getAttribute('href')))y=a});if(y){var r=y.closest('.new-mobile-window-line'),c=r.cloneNode(true),k=c.querySelector('a.new-mobile-window-line-a');c.classList.add('kc-kz-mt');k.href='/blog/tr';k.textContent='TARİFLER';k.style.textIndent='27px';r.parentNode.insertBefore(c,r.nextSibling)}}
 if(/^.shopping/.test(P))h.classList.add('kc-kz-sepet');
 }
-function hepsi(){dene(menu);dene(cerez);dene(anasayfa);dene(urun);dene(bos)}
+function yazi(){
+var t=g('.blog-detay-title');
+if(t&&!g('.kc-kz-post')){var c=t.nextElementSibling;if(c){c.classList.add('kc-kz-post');var o=g('meta[property="og:image"]'),u=o?o.content:'';
+if(u.indexOf('/img/blog/')>0&&!c.querySelector('img')){var i=el('img','kc-kz-kapak');i.src=u;i.alt=t.textContent.trim();i.width=900;i.height=600;c.insertBefore(i,c.firstChild)}}}
+/* Hakkimizda: tek resimlik eski galeri yerine metindeki dukkan fotograflari */
+var z=g('.tz-gallery');if(z&&g('.kc-kz-galeri'))z.parentNode.classList.add('kc-kz-gizli');
+}
+function hepsi(){dene(yazi);dene(menu);dene(cerez);dene(anasayfa);dene(urun);dene(bos)}
 function basla(){hepsi();var n=0,z=setInterval(function(){dene(cerez);if(++n>1200)clearInterval(z)},500)}
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',basla);else basla();
 window.addEventListener('load',function(){setTimeout(hepsi,300)});
