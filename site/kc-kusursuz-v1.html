@@ -171,7 +171,7 @@ n.style.display='none';yer.parentNode.insertBefore(k,yer.nextSibling)}
 }
 function menu(){
 d.querySelectorAll('#header-changing .navbar-items-link').forEach(function(a){if(a.textContent.trim()!=='TARİFLER'||a.querySelector('.kc-ico'))return;var i=el('span','kc-ico','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0z"></path><path d="M8 7c0-1.5 1.5-1.5 1.5-3"></path><path d="M12 7c0-1.5 1.5-1.5 1.5-3"></path><path d="M16 7c0-1.5 1.5-1.5 1.5-3"></path></svg>');a.insertBefore(i,a.firstChild)});
-var m=g('#new-mobile-window');if(m&&!m.querySelector('.kc-kz-mt')){var s=m.querySelectorAll('a.new-mobile-window-line-a'),y=null;s.forEach(function(a){if(/yoresel-urunler$/.test(a.getAttribute('href')))y=a});if(y){var r=y.closest('.new-mobile-window-line'),c=r.cloneNode(true),k=c.querySelector('a.new-mobile-window-line-a');c.classList.add('kc-kz-mt');k.href='/blog/tr';k.textContent='TARİFLER';r.parentNode.insertBefore(c,r.nextSibling)}}
+var m=g('#new-mobile-window');if(m&&!m.querySelector('.kc-kz-mt')){var s=m.querySelectorAll('a.new-mobile-window-line-a'),y=null;s.forEach(function(a){if(/yoresel-urunler$/.test(a.getAttribute('href')))y=a});if(y){var r=y.closest('.new-mobile-window-line'),c=r.cloneNode(true),k=c.querySelector('a.new-mobile-window-line-a');c.classList.add('kc-kz-mt');k.href='/blog/tr';k.textContent='TARİFLER';k.style.textIndent='27px';r.parentNode.insertBefore(c,r.nextSibling)}}
 if(/^.shopping/.test(P))h.classList.add('kc-kz-sepet');
 }
 function hepsi(){dene(menu);dene(cerez);dene(anasayfa);dene(urun);dene(bos)}
