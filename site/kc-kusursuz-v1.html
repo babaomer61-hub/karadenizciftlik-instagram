@@ -12,7 +12,7 @@ body #myTabContent #aciklama a{color:#2f6b1b;text-decoration:underline}
 body #myTabContent #aciklama img,body #myTabContent #aciklama iframe,body #myTabContent #aciklama table{max-width:100%!important;height:auto}
 body .urun .urun-title{text-transform:uppercase}
 @media (min-width:992px){
-body .urun .urun-title{line-height:18px!important;max-height:54px!important;top:274px!important;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+body .urun .urun-title{line-height:18px!important;max-height:54px!important;top:276px!important;padding-top:0!important;padding-bottom:0!important;font-size:14px!important;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 body .urun .urun-fiyat1{top:328px!important;line-height:18px!important}
 body .urun .urun-fiyat1+.urun-fiyat{top:347px!important}
 }
@@ -90,6 +90,8 @@ html.kc-kz-cerez #kc-kz-bar{display:none!important}
 </style>
 <script>
 (function(){
+/* telefon urun sayfasinda tema bu kitapligi yuklemiyor, hata cerez kutusunu durduruyordu */
+if(!window.SyntaxHighlighter)window.SyntaxHighlighter={all:function(){},defaults:{},config:{}};
 var d=document,h=d.documentElement,P=location.pathname;
 if(/^.panel/.test(P))return;
 function g(s){return d.querySelector(s)}
