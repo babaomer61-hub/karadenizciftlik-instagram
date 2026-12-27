@@ -1,7 +1,15 @@
 {
  "username": "karadenizciftlik",
- "updated": "2026-12-24T11:06:24+00:00",
+ "updated": "2026-12-27T10:52:31+00:00",
  "posts": [
+  {
+   "id": "18087571898741178",
+   "type": "VIDEO",
+   "img": "img/18087571898741178.webp",
+   "link": "https://www.instagram.com/reel/DhcW7aGJXlb/",
+   "caption": "Kuymağı uzatan sır: sabır 🍳",
+   "date": "2026-12-27T07:10:15+0000"
+  },
   {
    "id": "18118284794227161",
    "type": "VIDEO",
@@ -57,14 +65,6 @@
    "link": "https://www.instagram.com/reel/Dg1uG0RxCnZ/",
    "caption": "Bu sofrada ilk neye uzanırdınız? ☀️",
    "date": "2026-12-12T07:02:25+0000"
-  },
-  {
-   "id": "18110429333208404",
-   "type": "VIDEO",
-   "img": "img/18110429333208404.webp",
-   "link": "https://www.instagram.com/reel/DgvHw4UsjGs/",
-   "caption": "Eski kaşar peynirlerimiz özenle kesiliyor, hijyenik ortamda dilimlenip tek tek vakumlanıyor. Böylece ilk günkü tazeliğiyle size ulaşıyor 🧀 E",
-   "date": "2026-12-09T17:32:04+0000"
   }
  ]
 }
