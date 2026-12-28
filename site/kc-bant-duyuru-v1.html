@@ -1,0 +1,27 @@
+<!-- KC BANT DUYURU v1 BASLANGIC (28 Ara 2026). Kayan yaziya tarihli duyuru ekler, tarihi gecen kendiliginden susar. Geri alma: bu blogu sil. -->
+<script>(function(){
+/* Turkiye saati */
+var t=new Date(Date.now()+108e5),y=t.getUTCFullYear(),g=(t.getUTCMonth()+1)*100+t.getUTCDate(),L=[];
+/* Her yil 28 Aralik - 3 Ocak */
+if(g>=1228||g<=103)L.push('Yeni yılınız kutlu olsun');
+if(y===2026)L.push('Aralık’a özel paketler 31 Aralık’a kadar');
+L.push('Perşembe ve Cuma siparişleri Cumartesi kargoda, Pazartesi kapınızda');
+function ekle(){
+var tr=document.querySelector('#kc-ticker .kc-track');
+if(!tr||tr.getAttribute('data-duyuru'))return;
+var ilk=[],i,k,a,b;
+for(i=0;i<tr.children.length;i++)if(tr.children[i].textContent.indexOf('kargo bedava')>-1)ilk.push(tr.children[i]);
+if(!ilk.length)return;
+tr.setAttribute('data-duyuru','1');
+for(i=0;i<ilk.length;i++)for(k=0;k<L.length;k++){
+a=document.createElement('span');a.textContent=L[k];
+b=document.createElement('span');b.className='kc-dot';b.textContent='✦';
+tr.insertBefore(a,ilk[i]);tr.insertBefore(b,ilk[i]);
+}
+var yari=tr.scrollWidth/2;
+if(yari>0)tr.style.animationDuration=Math.round(yari/38)+'s';
+}
+document.addEventListener('DOMContentLoaded',ekle);
+window.addEventListener('load',function(){ekle();setTimeout(ekle,1800);});
+})();</script>
+<!-- KC BANT DUYURU v1 BITIS -->
