@@ -23,3 +23,33 @@ Actions > "Instagram akisini guncelle" > Run workflow.
 
 - Actions sekmesinde kırmızı çalışma varsa kaydına bakın. "Instagram API hatasi 190" anahtarın süresi geçmiş demektir. Meta panelinden yeni anahtar alıp `IG_TOKEN` sırrına yapıştırın.
 - Sitedeki kod `feed.json` boşsa bölümü hiç göstermez, sayfa bozulmaz.
+
+# Zamanlanmış paylaşım
+
+`yayin/plan.json` dosyasındaki Reels, hikâye ve gönderileri saati gelince Instagram'ın resmi bağlantısıyla paylaşır. Aylık sınır yoktur; Instagram kendi tarafında 24 saatte en çok 50-100 paylaşıma izin verir.
+
+```json
+[
+ {"id": "ornek-reels", "saat": "2027-02-03 10:00", "tur": "REELS",
+  "medya": ["yayin/medya/ornek.mp4"], "metin": "Açıklama", "kapak_ms": 1700, "yapay_zeka": true},
+ {"id": "ornek-hikaye", "saat": "2027-02-03 12:00", "tur": "HIKAYE", "medya": ["yayin/medya/ornek.jpg"]}
+]
+```
+
+| Alan | Ne |
+|---|---|
+| `id` | Küçük harf, rakam, tire. Bir kez kullanılır; aynı `id` ikinci kez paylaşılmaz |
+| `saat` | Türkiye saati |
+| `tur` | `REELS`, `HIKAYE`, `GONDERI` (tek görsel), `KAYDIRMALI` (2-10 dosya) |
+| `medya` | `yayin/medya/` içindeki dosya ya da herkese açık https adresi. Görseller JPEG |
+| `metin` | Açıklama. Hikâyede boş |
+| `kapak_ms` / `kapak` | Reels kapağı: videodaki an (milisaniye) ya da JPEG dosya |
+| `yapay_zeka` | `true` ise Instagram'ın yapay zekâ etiketi eklenir |
+| `en_gec_dk` | Bu kadar dakikadan fazla gecikirse paylaşılmaz (varsayılan 360) |
+| `aktif` | `false` ise paylaşılmaz (iptal) |
+
+- İptal ya da değişiklik son dakikaya kadar geçerlidir: plan yayından hemen önce yeniden okunur.
+- Sonuç `yayin/durum.json` dosyasına yazılır. Paylaşım çıkmazsa bu depoda bir kayıt (Issue) açılır.
+- Aynı metin son 3 günde başka bir yoldan paylaşıldıysa atlanır. Hikâyede metin olmadığı için bu kontrol yapılamaz; aynı hikâyeyi iki yerde birden zamanlamayın.
+- Bu depo herkese açıktır: plan ve medya paylaşım saatinden önce de görülebilir.
+- `IG_TOKEN` anahtarında `instagram_content_publish` izni olmalıdır. Her PR'da "Denetim" çalışması bunu paylaşım yapmadan kontrol eder.

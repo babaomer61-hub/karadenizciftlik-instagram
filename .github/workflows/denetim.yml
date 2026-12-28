@@ -1,0 +1,28 @@
+name: Denetim
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  denetim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests==2.32.3 pillow==11.0.0
+      - name: Testler
+        run: python -m unittest discover -s testler -v
+      - name: Plan
+        run: python scripts/yayinla.py dogrula
+      - name: Paylasim izni (yalniz okur, paylasim yapmaz)
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: "17841402950069228"
+        run: python scripts/yayinla.py kontrol
