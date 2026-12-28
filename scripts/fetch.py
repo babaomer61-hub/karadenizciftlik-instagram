@@ -19,7 +19,7 @@ import requests
 from PIL import Image
 
 API = "https://graph.instagram.com"
-FB_API = "https://graph.facebook.com/v21.0"
+FB_API = "https://graph.facebook.com/v26.0"
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 IMG = DOCS / "img"

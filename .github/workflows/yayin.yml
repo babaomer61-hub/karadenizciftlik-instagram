@@ -1,0 +1,40 @@
+name: Instagram paylasimlari
+
+# GitHub zamanlanmis calismalari saatlerce geciktirebiliyor. Bu yuzden sik calisir;
+# 3 saat icinde paylasim varsa calisma acik kalip saatini bekler.
+on:
+  schedule:
+    - cron: "13,43 2-20 * * *"   # 05:13 - 23:43 (TR)
+  push:
+    branches: [main]
+    paths: ["yayin/plan.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: instagram-yayin
+  cancel-in-progress: false
+
+jobs:
+  yayinla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests==2.32.3 pillow==11.0.0
+      - run: |
+          git config user.name "instagram-bot"
+          git config user.email "actions@users.noreply.github.com"
+      - run: python scripts/yayinla.py calistir
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: "17841402950069228"
+          GITHUB_TOKEN: ${{ github.token }}
