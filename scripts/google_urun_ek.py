@@ -54,6 +54,22 @@ KATEGORI = [
     (r"findik|ceviz|badem|fistik", 433),            # Nuts & Seeds
 ]
 
+# Google, peynirlerde "Çeşit" bilgisinin yazilmasini istiyor. Ilk eslesen kural gecerli.
+PEYNIR_CESIDI = [
+    (r"eski kasar|tam olgunlastirilmis\s+kasar", "Eski kaşar"),
+    (r"taze kasar", "Taze kaşar"),
+    (r"telli", "Telli peynir"),
+    (r"kolot", "Kolot peyniri"),
+    (r"dil peyniri", "Dil peyniri"),
+    (r"az tuzlu tulum", "Az tuzlu tulum peyniri"),
+    (r"tulum", "Tulum peyniri"),
+    (r"aho", "Aho (eski) peyniri"),
+    (r"varil", "Varil peyniri"),
+    (r"kurut", "Kurut (keş) peyniri"),
+    (r"minci", "Minci (çökelek)"),
+    (r"inek peyniri", "İnek peyniri (sert)"),
+]
+
 
 def sade(s):
     s = s.replace("İ", "i").replace("I", "i").lower()
@@ -125,6 +141,11 @@ def urun(item):
         s.append(f"<g:google_product_category>{k}</g:google_product_category>")
     if al(G + "custom_label_0"):
         s.append(f"<g:product_type>{escape(tur(al(G + 'custom_label_0')))}</g:product_type>")
+    c = next((c for desen, c in PEYNIR_CESIDI if re.search(desen, sade(ad))), "") if k == 429 else ""
+    if c:
+        s.append("<g:product_detail><g:section_name>Genel</g:section_name>"
+                 "<g:attribute_name>Çeşit</g:attribute_name>"
+                 f"<g:attribute_value>{escape(c)}</g:attribute_value></g:product_detail>")
     fotolar = fotograflar(sayfa, ana)
     s += [f"<g:additional_image_link>{escape(GORSEL + a)}</g:additional_image_link>" for a in fotolar]
     return "<item>\n  " + "\n  ".join(s) + "\n</item>", len(fotolar)
