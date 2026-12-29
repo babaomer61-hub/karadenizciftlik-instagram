@@ -65,3 +65,11 @@ Instagram mesajlarını yapay zekâyla cevaplar. Cloudflare Workers üzerinde 10
 - `wrangler.jsonc` içindeki `MOD`: `kapali`, `deneme` (yalnız `DENEME_HESAPLARI`), `canli`.
 - Gerekli sırlar: `IG_TOKEN` ve `CLOUDFLARE_API_TOKEN` (Workers Scripts Edit, Workers KV Storage Edit, Workers AI Read, Account Settings Read). Cloudflare anahtarı yoksa kurulum atlanır.
 - `canli` yapılmadan önce Business Suite'teki karşılama ve "Mesaj:" cevapları kapatılmalı, yoksa asistan onların cevapladığı mesaja karışmaz.
+
+## Google ürün listeleri (Merchant Center)
+
+`scripts/google_urun_ek.py` her gün 04:20'de sitedeki ürün sayfalarını okur ve `merchant/urun-ek.xml` dosyasını yeniler. Bu dosyada ek fotoğraf, marka, Google kategorisi, ürün türü ve düzgün yazılmış başlık vardır. Fiyat ve stok yoktur, onlar SoftTr'nin kendi dosyasından gelir. Merchant Center dosyayı "ek kaynak" olarak buradan alır:
+
+`https://raw.githubusercontent.com/babaomer61-hub/karadenizciftlik-instagram/main/merchant/urun-ek.xml`
+
+Sitede yeni ürün açılınca elle bir şey yapmak gerekmez.
