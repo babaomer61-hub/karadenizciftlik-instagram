@@ -67,17 +67,21 @@ export function denetle(metin, u, soru) {
   const devret = /\[DEVRET\]/i.test(t);
   t = t.replace(/\[DEVRET\]/gi, "");
   if (/https?:|www\./i.test(t.replaceAll(SITE, "")) || /\bTR\s?\d{2}[\d\s]{10,}/.test(t)) return null;
+  t = t.replace(/\S+/g, k => /whatsapp|www|\.com|@/i.test(k) ? k : k.replace(/q/g, "k").replace(/Q/g, "K").replace(/w/g, "v").replace(/W/g, "V")); // model bazen "Kuymaqlık" yazıyor
   const serbest = [KARGO, UCRETSIZ_KARGO, EN_AZ, ...[...soru.matchAll(TUTAR)].map(x => sayi(x[1]))];
   const uygun = n => serbest.some(s => Math.abs(s - n) < 0.011) || u.some(x => {
     for (let a = 1; a <= 20; a++) if (Math.abs(x.fiyat * a - n) < 0.011 || Math.abs(x.fiyat * a + KARGO - n) < 0.011) return true;
     return false;
   });
   for (const x of t.matchAll(TUTAR)) if (!uygun(sayi(x[1]))) return null;
-  let yok = false;
-  t = t.replace(/\[U(\d+)\]/g, (_, id) => { const x = u.find(y => y.id === id); if (!x) yok = true; return x ? x.link : ""; });
-  if (yok || /\[|\]/.test(t)) return null;
+  const kod = new Set([...t.matchAll(/U(\d+)\b/g)].map(x => x[1])); // linkler metnin içine değil sonuna yazılır
+  const link = [...kod].map(id => u.find(y => y.id === id)?.link);
+  t = t.replace(/\[U\d+(?:\s*,\s*U\d+)*\]/g, "");
+  if (link.includes(undefined) || /\[|\]|\bU\d+/.test(t)) return null;
+  t = t.replace(/(siparişinizi) (aldı[mk])/gi, "$1 not $2"); // onayı ekip verir
   t = t.replace(/\*+/g, "").replace(/[ \t]+/g, " ").replace(/ ([.,!?])/g, "$1").replace(/\n{3,}/g, "\n\n").trim();
-  return t || devret ? { metin: t, devret } : null;
+  if (!t && !devret) return null;
+  return { metin: [t, ...link.slice(0, 2)].filter(Boolean).join("\n"), devret };
 }
 
 export async function uret(env, u, gecmis, simdi) {

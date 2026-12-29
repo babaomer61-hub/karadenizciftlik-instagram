@@ -42,7 +42,7 @@ jobs:
         if: steps.var.outputs.hazir
         run: node dene.mjs
       - name: Kur
-        if: steps.var.outputs.hazir
+        if: steps.var.outputs.hazir && github.ref == 'refs/heads/main'
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
         run: |

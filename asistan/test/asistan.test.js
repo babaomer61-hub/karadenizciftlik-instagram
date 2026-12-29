@@ -38,7 +38,7 @@ test("feed: stokta olmayan alinmaz, fiyat Turkce yazilir", () => {
 test("fiyat sorusu: tanitim, listedeki fiyat ve urun linki gider", async () => {
   const o = ortam({ mesajlar: [msj("1", "m", 30, "tereyağı kaç tl")] });
   assert.equal((await isle(o.env, T)).cevap, 1);
-  assert.equal(o.giden[0], `${TANITIM}\n\nYayık tereyağı 1 kg 850 TL. https://www.karadenizciftlik.com/u-1`);
+  assert.equal(o.giden[0], `${TANITIM}\n\nYayık tereyağı 1 kg 850 TL.\nhttps://www.karadenizciftlik.com/u-1`);
   assert.match(o.istem[0].messages[0].content, /U1 \| YAYIK TEREYAĞI 1 Kg \| 850/);
   await isle(o.env, T + 60000); assert.equal(o.giden.length, 1); // ikinci kez yazmaz
 });
@@ -60,6 +60,9 @@ test("taze, eski, fotograf ve bizden gelen son mesajda susar", () => {
 });
 test("denetim: uydurma fiyat, yabanci link, IBAN ve olmayan urun gecmez", () => {
   for (const t of ["Tereyağı 700 TL.", "Bakın https://kotu.com", "TR12 0001 0002 0003 0004 0005 00", "[U999]", ""]) assert.equal(denetle(t, U, ""), null, t);
+  assert.equal(denetle("İki ürün var [U1], [U2].", U, "").metin, "İki ürün var,.\nhttps://www.karadenizciftlik.com/u-1\nhttps://www.karadenizciftlik.com/u-2");
+  assert.equal(denetle("Kuymaqlık peynir, WhatsApp hattımız 0505 497 61 58.", U, "").metin, "Kuymaklık peynir, WhatsApp hattımız 0505 497 61 58.");
+  assert.equal(denetle("Siparişinizi aldım. [DEVRET]", U, "").metin, "Siparişinizi not aldım.");
   assert.ok(denetle("3 kg 2.550 TL, kargo 250 TL.", U, "")); // 3 x 850
   assert.ok(denetle("700 TL'ye veremeyiz.", U, "700 tl olur mu"));
 });
