@@ -59,7 +59,7 @@ test("taze, eski, fotograf ve bizden gelen son mesajda susar", () => {
     assert.equal(karar(m, IG, {}, T), null);
 });
 test("denetim: uydurma fiyat, yabanci link, IBAN ve olmayan urun gecmez", () => {
-  for (const t of ["Tereyağı 700 TL.", "Bakın https://kotu.com", "TR12 0001 0002 0003 0004 0005 00", "[U999]", ""]) assert.equal(denetle(t, U, ""), null, t);
+  for (const t of ["Tereyağı 700 TL.", "Bakın https://kotu.com", "TR12 0001 0002 0003 0004 0005 00", "[U999]", "Kuymaqlık peynir", ""]) assert.equal(denetle(t, U, ""), null, t);
   assert.equal(denetle("İki ürün var [U1], [U2].", U, "").metin, "İki ürün var,.\nhttps://www.karadenizciftlik.com/u-1\nhttps://www.karadenizciftlik.com/u-2");
   assert.ok(denetle("3 kg 2.550 TL, kargo 250 TL.", U, "")); // 3 x 850
   assert.ok(denetle("700 TL'ye veremeyiz.", U, "700 tl olur mu"));

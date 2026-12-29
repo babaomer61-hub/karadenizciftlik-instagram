@@ -67,6 +67,7 @@ export function denetle(metin, u, soru) {
   const devret = /\[DEVRET\]/i.test(t);
   t = t.replace(/\[DEVRET\]/gi, "");
   if (/https?:|www\./i.test(t.replaceAll(SITE, "")) || /\bTR\s?\d{2}[\d\s]{10,}/.test(t)) return null;
+  if (/[qw]/i.test(t.replaceAll(SITE, "").replace(/whatsapp/gi, ""))) return null; // model bazen harf bozuyor
   const serbest = [KARGO, UCRETSIZ_KARGO, EN_AZ, ...[...soru.matchAll(TUTAR)].map(x => sayi(x[1]))];
   const uygun = n => serbest.some(s => Math.abs(s - n) < 0.011) || u.some(x => {
     for (let a = 1; a <= 20; a++) if (Math.abs(x.fiyat * a - n) < 0.011 || Math.abs(x.fiyat * a + KARGO - n) < 0.011) return true;
