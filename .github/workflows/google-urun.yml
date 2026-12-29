@@ -1,0 +1,33 @@
+name: Google urun bilgilerini guncelle
+
+on:
+  schedule:
+    - cron: "20 1 * * *"   # her gun 04:20 (TR), Merchant Center okumasindan once
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: google-urun
+  cancel-in-progress: false
+
+jobs:
+  guncelle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/google_urun_ek.py
+      - name: Degisiklik varsa kaydet
+        run: |
+          git config user.name "instagram-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add merchant/urun-ek.xml merchant/dukkan-stok.xml
+          if git diff --cached --quiet; then echo "Degisiklik yok"; exit 0; fi
+          git commit -m "Google ek urun bilgileri guncellendi"
+          for n in 1 2 3; do git pull --rebase && git push && exit 0; sleep 10; done
+          exit 1
