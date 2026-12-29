@@ -34,8 +34,9 @@ TURLER = {"REELS", "HIKAYE", "GONDERI", "KAYDIRMALI"}
 ALANLAR = {"id", "saat", "tur", "medya", "metin", "kapak", "kapak_ms", "yapay_zeka", "en_gec_dk", "aktif"}
 VIDEO = (".mp4", ".mov")
 
-PENCERE = 3 * 3600        # bu kadar yakindaki paylasim icin calisma acik bekler
-EN_UZUN = 5 * 3600        # calisma bundan sonra yeni paylasim beklemez (GitHub siniri 6 saat)
+NOBET = 36 * 3600         # bu kadar yakin paylasim varsa calisma acik kalir, suresi dolunca yenisini baslatir
+EN_UZUN = 4.5 * 3600      # calisma bu kadar bekledikten sonra nobeti devreder (is akisi siniri 350 dk)
+UZATMA = 40 * 60          # devir aninda bu kadar yakin paylasim varsa once o yayinlanir
 HAZIRLIK = 10 * 60        # taslak yayindan bu kadar once acilir
 TAZELEME = 10 * 60        # beklerken plan bu aralikla yeniden okunur
 GECIKME_DK = 360          # saati bundan fazla gecen paylasim kendiliginden cikmaz
@@ -323,9 +324,26 @@ def bildir(baslik, metin):
         yaz("Bildirim acilamadi:", type(e).__name__)
 
 
+def devret():
+    """Ayni is akisini yeniden baslatir; yeni calisma bu bitince sirasini alir."""
+    adres = f"https://api.github.com/repos/{os.environ.get('GITHUB_REPOSITORY')}/actions/workflows/yayin.yml/dispatches"
+    neden = ""
+    for i in range(3):
+        try:
+            r = requests.post(adres, timeout=30, json={"ref": "main"},
+                              headers={"Authorization": f"Bearer {os.environ.get('GITHUB_TOKEN')}"})
+            if r.status_code in (200, 204):
+                return
+            neden = f"GitHub yaniti {r.status_code}"
+        except requests.RequestException as e:
+            neden = type(e).__name__
+        time.sleep(5 * (i + 1))
+    raise Hata(f"Sonraki calisma baslatilamadi: {neden}")
+
+
 class Yayinci:
-    def __init__(self, ig, depo, bekle=time.sleep, an=simdi, bildir=bildir):
-        self.ig, self.depo, self.bekle, self.an, self.bildir = ig, depo, bekle, an, bildir
+    def __init__(self, ig, depo, bekle=time.sleep, an=simdi, bildir=bildir, devret=devret):
+        self.ig, self.depo, self.bekle, self.an, self.bildir, self.devret = ig, depo, bekle, an, bildir, devret
         self.sorun = False
 
     def yukle(self):
@@ -362,8 +380,12 @@ class Yayinci:
                 return
             kalan = (saat(k) - self.an()).total_seconds()
             gecen = (self.an() - basla).total_seconds()
-            if kalan > min(PENCERE, EN_UZUN - gecen):
+            if kalan > NOBET:
                 yaz(f"Siradaki: {k['id']}, {k['saat']}. Henuz erken.")
+                return
+            if gecen >= EN_UZUN and kalan > UZATMA:
+                self.devret()
+                yaz(f"{k['id']} icin nobet sonraki calismaya devredildi.")
                 return
             if kalan > HAZIRLIK:
                 yaz(f"{k['id']} bekleniyor, {kalan / 60:.0f} dk var.")

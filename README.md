@@ -48,6 +48,7 @@ Actions > "Instagram akisini guncelle" > Run workflow.
 | `en_gec_dk` | Bu kadar dakikadan fazla gecikirse paylaşılmaz (varsayılan 360) |
 | `aktif` | `false` ise paylaşılmaz (iptal) |
 
+- GitHub zamanlanmış çalışmaları geciktirebilir ya da atlayabilir. 36 saat içinde paylaşım varsa çalışma açık kalıp bekler ve süresi dolunca kendi devamını başlatır; günde bir başlangıç yeter.
 - İptal ya da değişiklik son dakikaya kadar geçerlidir: plan yayından hemen önce yeniden okunur.
 - Sonuç `yayin/durum.json` dosyasına yazılır. Paylaşım çıkmazsa bu depoda bir kayıt (Issue) açılır.
 - Aynı metin son 3 günde başka bir yoldan paylaşıldıysa atlanır. Hikâyede metin olmadığı için bu kontrol yapılamaz; aynı hikâyeyi iki yerde birden zamanlamayın.
