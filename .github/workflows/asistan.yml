@@ -1,0 +1,47 @@
+name: Mesaj asistani
+
+on:
+  push:
+    branches: [main]
+    paths: ["asistan/**", ".github/workflows/asistan.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: asistan
+
+jobs:
+  kur:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      WRANGLER_SEND_METRICS: "false"
+    defaults:
+      run:
+        working-directory: asistan
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Testler
+        run: node --test
+      - name: Cloudflare anahtari var mi
+        id: var
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "hazir=1" >> "$GITHUB_OUTPUT"
+          else echo "::notice::Cloudflare anahtarlari eklenmedi, asistan kurulmadi."; fi
+      - name: Ornek sorularla dene (mesaj gondermez)
+        if: steps.var.outputs.hazir
+        run: node dene.mjs
+      - name: Kur
+        if: steps.var.outputs.hazir
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: |
+          npx -y wrangler@4 deploy
+          printf '%s' "$IG_TOKEN" | npx -y wrangler@4 secret put IG_TOKEN
