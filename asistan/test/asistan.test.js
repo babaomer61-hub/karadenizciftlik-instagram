@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { karar, denetle, bol, isle } from "../src/index.js";
+import { karar, denetle, bol, isle, dakika } from "../src/index.js";
 import { feedOku, tl, ayrinti } from "../src/urun.js";
 import { TANITIM, DEVIR, bilgi } from "../src/bilgi.js";
 
@@ -16,7 +16,7 @@ function ortam({ mesajlar, cevaplar = ["Yayık tereyağı 1 kg 850 TL. [U1]"], m
     const j = (x, s = 200) => new Response(typeof x === "string" ? x : JSON.stringify(x), { status: s });
     url = String(url);
     if (url.includes("xmlexport")) return j(XML);
-    if (url.includes("/conversations")) return j({ data: [{ id: "c1", updated_time: new Date(T - 30000).toISOString(), participants: { data: [{ id: IG, username: "biz" }, { id: "m", username: kisi }] } }] });
+    if (url.includes("/conversations")) return j({ data: [{ id: "c1", updated_time: mesajlar.at(-1)?.created_time ?? new Date(T).toISOString(), participants: { data: [{ id: IG, username: "biz" }, { id: "m", username: kisi }] } }] });
     if (o.method === "POST") {
       if (gonderHata-- > 0) return j({ error: { code: 2 } }, 500);
       const b = JSON.parse(o.body); giden.push(b.message.text);
@@ -99,4 +99,16 @@ test("gunluk sinir dolunca yapay zeka cagrilmaz", async () => {
 test("uzun cevap 1000 bayti gecmeden bolunur; paket kurali yalniz Ocak'ta", () => {
   for (const p of bol("çok uzun şey ".repeat(150))) assert.ok(new TextEncoder().encode(p).length <= 1000);
   assert.match(bilgi("2027-01-15"), /OCAK PAKET/); assert.doesNotMatch(bilgi("2027-02-01"), /OCAK PAKET/);
+});
+test("dakikada 6 kez bakar, mesaji 10-20 saniyede bir kez cevaplar, degismeyen sohbeti yeniden okumaz", async () => {
+  let t = T; const m = [], o = ortam({ mesajlar: m }), asil = globalThis.fetch; let liste = 0, sohbet = 0, an;
+  globalThis.fetch = (u, x) => { if (String(u).includes("/conversations")) liste++; else if (String(u).includes("/c1")) sohbet++; if (x?.method === "POST") an = t; return asil(u, x); };
+  await dakika(o.env, () => t, async ms => { t += ms; if (!m.length) m.push(msj("1", "m", -5, "tereyağı kaç tl")); }); // 5. saniyede yazdı
+  assert.equal(liste, 6); assert.equal(o.giden.length, 1); assert.equal(an - T, 20000); assert.ok(sohbet <= 5, String(sohbet));
+});
+test("cevap hazirlanirken musteri yazmaya devam ederse eski cevap gitmez", async () => {
+  const m = [msj("1", "m", 30, "tereyağı")], o = ortam({ mesajlar: m }), ai = o.env.AI.run;
+  o.env.AI.run = async (...a) => { if (m.length === 1) m.push(msj("2", "m", 1, "3 kilo")); return ai(...a); };
+  await isle(o.env, T); assert.equal(o.giden.length, 0);
+  await isle(o.env, T + 10000); assert.equal(o.giden.length, 1); assert.equal(o.istem[1].messages.at(-1).content, "3 kilo");
 });

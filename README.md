@@ -57,7 +57,7 @@ Actions > "Instagram akisini guncelle" > Run workflow.
 
 ## Mesaj asistanı (`asistan/`)
 
-Instagram mesajlarını yapay zekâyla cevaplar. Cloudflare Workers üzerinde her dakika çalışır; ücretsiz planda günde 10.000 yapay zekâ birimi vardır.
+Instagram mesajlarını yapay zekâyla cevaplar. Cloudflare Workers üzerinde 10 saniyede bir mesajlara bakar; ücretsiz planda günde 10.000 yapay zekâ birimi vardır.
 
 - Fiyatları sitedeki ürün listesinden saat başı alır. Listede olmayan bir tutar ya da yabancı bir link yazarsa mesaj gönderilmez, sohbet ekibe bırakılır.
 - Sohbette biri elle yazdıysa 3 saat, ekibe bırakılan sohbette 12 saat susar. Kişi başına günde en çok 15 cevap verir.
