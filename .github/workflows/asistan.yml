@@ -5,6 +5,11 @@ on:
     branches: [main]
     paths: ["asistan/**", ".github/workflows/asistan.yml"]
   workflow_dispatch:
+    inputs:
+      durum:
+        description: Kurma, yalniz neden cevap verdi ya da vermedi goster
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -39,12 +44,17 @@ jobs:
           echo "CLOUDFLARE_ACCOUNT_ID=$H" >> "$GITHUB_ENV"
           echo "hazir=1" >> "$GITHUB_OUTPUT"
       - name: Ornek sorularla dene (mesaj gondermez)
-        if: steps.var.outputs.hazir
+        if: steps.var.outputs.hazir && !inputs.durum
         run: node dene.mjs
       - name: Kur
-        if: steps.var.outputs.hazir && github.ref == 'refs/heads/main'
+        if: steps.var.outputs.hazir && github.ref == 'refs/heads/main' && !inputs.durum
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
         run: |
           npx -y wrangler@4 deploy
           printf '%s' "$IG_TOKEN" | npx -y wrangler@4 secret put IG_TOKEN
+      - name: Durum (yalniz okur)
+        if: steps.var.outputs.hazir && inputs.durum
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: node durum.mjs
