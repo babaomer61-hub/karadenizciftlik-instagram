@@ -62,6 +62,7 @@ test("denetim: uydurma fiyat, yabanci link, IBAN ve olmayan urun gecmez", () => 
   for (const t of ["Tereyağı 700 TL.", "Bakın https://kotu.com", "TR12 0001 0002 0003 0004 0005 00", "[U999]", ""]) assert.equal(denetle(t, U, ""), null, t);
   assert.equal(denetle("İki ürün var [U1], [U2].", U, "").metin, "İki ürün var,.\nhttps://www.karadenizciftlik.com/u-1\nhttps://www.karadenizciftlik.com/u-2");
   assert.equal(denetle("Kuymaqlık peynir, WhatsApp hattımız 0505 497 61 58.", U, "").metin, "Kuymaklık peynir, WhatsApp hattımız 0505 497 61 58.");
+  assert.equal(denetle("Siparişinizi aldım. [DEVRET]", U, "").metin, "Siparişinizi not aldım.");
   assert.ok(denetle("3 kg 2.550 TL, kargo 250 TL.", U, "")); // 3 x 850
   assert.ok(denetle("700 TL'ye veremeyiz.", U, "700 tl olur mu"));
 });

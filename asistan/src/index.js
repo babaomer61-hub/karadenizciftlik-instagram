@@ -78,6 +78,7 @@ export function denetle(metin, u, soru) {
   const link = [...kod].map(id => u.find(y => y.id === id)?.link);
   t = t.replace(/\[U\d+(?:\s*,\s*U\d+)*\]/g, "");
   if (link.includes(undefined) || /\[|\]|\bU\d+/.test(t)) return null;
+  t = t.replace(/(siparişinizi) (aldı[mk])/gi, "$1 not $2"); // onayı ekip verir
   t = t.replace(/\*+/g, "").replace(/[ \t]+/g, " ").replace(/ ([.,!?])/g, "$1").replace(/\n{3,}/g, "\n\n").trim();
   if (!t && !devret) return null;
   return { metin: [t, ...link.slice(0, 2)].filter(Boolean).join("\n"), devret };
