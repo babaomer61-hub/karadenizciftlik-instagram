@@ -25,11 +25,25 @@ jobs:
           p=g("me/permissions",T)
           print("izinler",[x["permission"] for x in p.get("data",[]) if x["status"]=="granted"] or p)
           def oz(ad,c): print("DENE",ad,("veri "+str(len(c["data"]))) if "data" in c else {k:v for k,v in c.items() if k!="access_token"} | {"anahtar_var":"access_token" in c})
-          IG="17841402950069228"; PG="839707042713221"
-          pg=g(PG,T,fields="id,access_token"); oz("sayfa",pg)
-          oz("ig conversations",g(IG+"/conversations",T,platform="instagram",fields="id,updated_time",limit=10))
-          oz("sayfa conversations",g(PG+"/conversations",pg.get("access_token",T),platform="instagram",fields="id,updated_time",limit=10))
-          oz("me conversations",g("me/conversations",T,platform="instagram",fields="id",limit=10))
-          me=g("me",T,fields="id"); oz("me",{k:v for k,v in me.items() if k!="id"})
-          oz("son medya yorum",g(IG+"/media",T,fields="id,comments_count",limit=5))
+          IG="17841402950069228"
+          import time,collections
+          t0=time.time()
+          c=g(IG+"/conversations",T,platform="instagram",fields="id,updated_time,participants,messages.limit(5){id,created_time,from,message,attachments,is_unsupported}",limit=25)
+          print("DENE sure",round(time.time()-t0,1),"sohbet",len(c.get("data",[])),c.get("mesaj"))
+          k=collections.Counter()
+          for x in c.get("data",[]):
+              k["katilimci "+str(len(x.get("participants",{}).get("data",[])))]+=1
+              m=x.get("messages",{}).get("data",[])
+              k["mesajli"]+=bool(m)
+              if m:
+                  k["son mesaj "+("bizden" if m[0].get("from",{}).get("id")==IG else "musteriden" if m[0].get("from") else "gonderen yok")]+=1
+                  k["metin var"]+=any(y.get("message") and y.get("from",{}).get("id")!=IG for y in m)
+                  k["bugun-dun"]+=x["updated_time"][:10]>="2026-12-28"
+          print("DENE",dict(k), "alanlar", sorted({a for x in c.get("data",[]) for y in x.get("messages",{}).get("data",[]) for a in y}))
+          def post(p):
+              r=urllib.request.Request(G+p,data=json.dumps({"recipient":{"id":"1"},"message":{"text":"."}}).encode(),headers={"Authorization":"Bearer "+T,"Content-Type":"application/json"})
+              try: return json.load(urllib.request.urlopen(r,timeout=30))
+              except urllib.error.HTTPError as e:
+                  m=json.load(e).get("error",{}); return m.get("code"),m.get("error_subcode"),m.get("message","")[:250]
+          print("DENE gonder (gecersiz alici)",post(IG+"/messages"))
           P
