@@ -80,7 +80,7 @@ class Test(unittest.TestCase):
         Image.new("RGB", (1080, 1350)).save(medya / "a.png")
         (medya / "v.mp4").write_bytes(b"x" * 1000)
         self.saat = dt.datetime(2027, 1, 28, 11, 0, tzinfo=y.TR)
-        self.meta, self.uyari, self.beklerken = SahteMeta(), [], None
+        self.meta, self.uyari, self.beklerken, self.devir = SahteMeta(), [], None, []
         for p in (mock.patch.object(y, "KOK", self.kok), mock.patch.object(y.requests, "post", self.meta.post),
                   mock.patch.object(y, "simdi", lambda: self.saat),
                   mock.patch.dict(os.environ, {"GITHUB_REPOSITORY": "k/d"})):
@@ -106,7 +106,8 @@ class Test(unittest.TestCase):
     def calistir(self):
         ig = y.Instagram(ANAHTAR, "1", self.bekle)
         ig.s = self.meta
-        self.y = y.Yayinci(ig, y.Depo(), self.bekle, lambda: self.saat, lambda b, m: self.uyari.append((b, m)))
+        self.y = y.Yayinci(ig, y.Depo(), self.bekle, lambda: self.saat, lambda b, m: self.uyari.append((b, m)),
+                           lambda: self.devir.append(self.saat))
         self.y.calistir()
         return json.loads(self.sh("git", "show", "origin/main:yayin/durum.json") or "{}")
 
@@ -147,10 +148,37 @@ class Test(unittest.TestCase):
         self.assertEqual(len(self.meta.yayin), 2)
 
     def test_erken_ise_beklemez(self):
-        self.saat -= dt.timedelta(hours=5)
+        self.saat -= dt.timedelta(hours=40)
+        once = self.saat
         self.plan(self.HIKAYE, durum={})
         self.calistir()
-        self.assertEqual((self.meta.istekler, self.saat.hour), ([], 6))
+        self.assertEqual((self.meta.istekler, self.saat, self.devir), ([], once, []))
+
+    def test_nobet_devredilerek_saatinde_cikar(self):
+        """GitHub 35 saat boyunca tek calisma baslatsa da paylasim saatinde cikar."""
+        self.saat -= dt.timedelta(hours=34)
+        self.plan(self.HIKAYE, durum={})
+        for tur in range(1, 12):
+            basla, onceki = self.saat, len(self.devir)
+            d = self.calistir()
+            self.assertLess((self.saat - basla).total_seconds(), 340 * 60)
+            if len(self.devir) == onceki:
+                break
+        self.assertGreater(tur, 5)
+        self.assertEqual((d["h"]["zaman"], len(self.meta.yayin)), ("2027-01-28T12:00:00+03:00", 1))
+
+    def test_devir_sirasinda_yakin_paylasim_beklenir(self):
+        self.saat -= dt.timedelta(hours=4)  # 07:00, sure 11:30'da dolar, paylasim 12:00'de
+        self.plan(self.HIKAYE)
+        self.assertEqual(self.calistir()["h"]["zaman"], "2027-01-28T12:00:00+03:00")
+        self.assertEqual(self.devir, [])
+
+    def test_devir_istegi(self):
+        with mock.patch.object(y.requests, "post", return_value=Yanit({}, 204)) as p:
+            y.devret()
+        self.assertTrue(p.call_args.args[0].endswith("/repos/k/d/actions/workflows/yayin.yml/dispatches"))
+        with mock.patch.object(y.requests, "post", return_value=Yanit({}, 403)), mock.patch.object(y.time, "sleep"):
+            self.assertRaises(y.Hata, y.devret)
 
     def test_ikinci_calisma_yeniden_paylasmaz(self):
         self.plan(self.HIKAYE)

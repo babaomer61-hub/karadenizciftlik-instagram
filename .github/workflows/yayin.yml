@@ -1,7 +1,8 @@
 name: Instagram paylasimlari
 
-# GitHub zamanlanmis calismalari saatlerce geciktirebiliyor. Bu yuzden sik calisir;
-# 3 saat icinde paylasim varsa calisma acik kalip saatini bekler.
+# GitHub zamanlanmis calismalari saatlerce geciktirebiliyor ya da atliyor. Bu yuzden
+# 36 saat icinde paylasim varsa calisma acik kalip bekler, suresi dolunca kendi
+# devamini baslatir (actions: write bunun icin). Gunde tek bir baslangic yeter.
 on:
   schedule:
     - cron: "13,43 2-20 * * *"   # 05:13 - 23:43 (TR)
@@ -11,6 +12,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: write
   contents: write
   issues: write
 
