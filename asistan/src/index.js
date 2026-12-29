@@ -73,11 +73,13 @@ export function denetle(metin, u, soru) {
     return false;
   });
   for (const x of t.matchAll(TUTAR)) if (!uygun(sayi(x[1]))) return null;
-  let yok = false;
-  t = t.replace(/\[U(\d+)\]/g, (_, id) => { const x = u.find(y => y.id === id); if (!x) yok = true; return x ? x.link : ""; });
-  if (yok || /\[|\]/.test(t)) return null;
+  const kod = new Set([...t.matchAll(/U(\d+)\b/g)].map(x => x[1])); // linkler metnin içine değil sonuna yazılır
+  const link = [...kod].map(id => u.find(y => y.id === id)?.link);
+  t = t.replace(/\[U\d+(?:\s*,\s*U\d+)*\]/g, "");
+  if (link.includes(undefined) || /\[|\]|\bU\d+/.test(t)) return null;
   t = t.replace(/\*+/g, "").replace(/[ \t]+/g, " ").replace(/ ([.,!?])/g, "$1").replace(/\n{3,}/g, "\n\n").trim();
-  return t || devret ? { metin: t, devret } : null;
+  if (!t && !devret) return null;
+  return { metin: [t, ...link.slice(0, 2)].filter(Boolean).join("\n"), devret };
 }
 
 export async function uret(env, u, gecmis, simdi) {
