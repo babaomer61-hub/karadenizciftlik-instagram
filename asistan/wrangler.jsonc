@@ -8,7 +8,7 @@
   "kv_namespaces": [{ "binding": "DURUM" }],
   "vars": {
     // kapali: hiç cevap vermez. deneme: yalnız DENEME_HESAPLARI. canli: bütün müşteriler.
-    "MOD": "deneme",
+    "MOD": "canli",
     "DENEME_HESAPLARI": "karadenizciftlik_arakli",
     "MODEL": "@cf/google/gemma-4-26b-a4b-it",
     "IG_USER_ID": "17841402950069228"
