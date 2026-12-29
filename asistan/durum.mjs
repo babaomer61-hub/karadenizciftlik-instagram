@@ -23,6 +23,8 @@ const [z, sir, ns, s] = await Promise.all([
 console.log("mod:", MOD, "| zamanlayıcı:", z.result?.schedules?.map(x => `${x.cron} (${x.created_on})`).join() || "YOK", "| sırlar:", sir.result?.map(x => x.name).join() || "YOK");
 const kv = ns.result?.find(x => x.title === `${v.name}-durum`)?.id;
 const oku = async ad => { const t = kv && await al(`${cf}/storage/kv/namespaces/${kv}/values/${encodeURIComponent(ad)}`, ca, true); return t ? JSON.parse(t) : null; };
+const an = await fetch("https://api.cloudflare.com/client/v4/graphql", { method: "POST", headers: { Authorization: `Bearer ${ca}` }, body: JSON.stringify({ query: `{viewer{accounts(filter:{accountTag:"${process.env.CLOUDFLARE_ACCOUNT_ID}"}){workersInvocationsAdaptive(limit:20,filter:{scriptName:"${v.name}",datetime_geq:"${new Date(simdi - 15 * 60000).toISOString()}"}){sum{requests errors subrequests} quantiles{cpuTimeP50 cpuTimeP99} dimensions{status}}}}}` }) }).then(r => r.json()).catch(() => ({}));
+console.log("son 15 dk çalışma:", JSON.stringify(an.data?.viewer?.accounts?.[0]?.workersInvocationsAdaptive ?? an.errors?.[0]?.message ?? "bilgi yok"));
 console.log("ürün listesi:", once((await oku("urunler"))?.zaman));
 const izinli = DENEME_HESAPLARI.split(",");
 const sohbet = (s.data ?? []).map(c => ({ ...c, deneme: c.participants?.data?.some(p => izinli.includes(p.username)) }));

@@ -1,4 +1,4 @@
-// Instagram mesajlarını yapay zekâyla cevaplar. Her dakika çalışır, mesaj içeriğini hiçbir yere kaydetmez.
+// Instagram mesajlarını yapay zekâyla cevaplar. Her dakika çalışır, o dakika içinde 10 saniyede bir bakar. Mesaj içeriğini hiçbir yere kaydetmez.
 import { yonerge, DEVIR, TANITIM, SITE, KARGO, UCRETSIZ_KARGO, EN_AZ } from "./bilgi.js";
 import { feedOku, liste, ayrinti } from "./urun.js";
 
@@ -6,7 +6,8 @@ const GRAPH = "https://graph.facebook.com/v26.0";
 const FEED = `${SITE}/xmlexport/export.php?id=1&source=softtr`;
 const SN = 1000, DK = 60 * SN, SAAT = 60 * DK;
 export const AYAR = {
-  bekle: 20 * SN,       // müşteri yazmayı bitirsin
+  aralik: 10 * SN,      // iki bakış arası
+  bekle: 7 * SN,        // müşteri yazmayı bitirsin
   enEski: 60 * DK,      // daha eski mesaja karışma
   insan: 3 * SAAT,      // sohbette biri bizden elle yazdıysa bu kadar sus
   otomatik: 15 * SN,    // Meta'nın hazır cevabı bu kadar çabuk gelir, elle yazılmış sayılmaz
@@ -102,26 +103,33 @@ export function bol(metin, sinir = 950) {
   return p.map(s => s.trim()).filter(Boolean);
 }
 
-export async function isle(env, simdi = Date.now()) {
+// bellek: aynı dakikadaki bakışlar arasında tutulur. KV yeni yazılanı 60 saniyeye kadar geç gösterebilir.
+export async function isle(env, simdi = Date.now(), bellek = { durum: new Map(), bakildi: new Map() }) {
   if (!["deneme", "canli"].includes(env.MOD)) return { mod: "kapali" };
   const say = { bakilan: 0, cevap: 0, devir: 0, hata: 0 };
-  const s = await graph(env, `${env.IG_USER_ID}/conversations`, { sorgu: { platform: "instagram", fields: "id,updated_time,participants", limit: 15 } });
+  const s = await graph(env, `${env.IG_USER_ID}/conversations`, { sorgu: { platform: "instagram", fields: "id,updated_time,participants", limit: 12 } });
   const izinli = (env.DENEME_HESAPLARI || "").split(",").map(x => x.trim()).filter(Boolean);
   for (const c of s.data ?? []) {
     if (simdi - Date.parse(c.updated_time) > AYAR.enEski) continue;
     if (env.MOD === "deneme" && !c.participants?.data?.some(p => p.id !== env.IG_USER_ID && izinli.includes(p.username))) continue;
+    if (bellek.bakildi.get(c.id) === c.updated_time) continue;
     say.bakilan++;
     const ad = `s:${c.id}`;
     try {
-      const d = (await env.DURUM.get(ad, "json")) ?? {};
-      const m = await graph(env, c.id, { sorgu: { fields: "messages.limit(12){id,created_time,from,message}" } });
-      const k = karar(m.messages?.data ?? [], env.IG_USER_ID, d, simdi);
-      if (!k) continue;
+      const d = bellek.durum.get(ad) ?? (await env.DURUM.get(ad, "json")) ?? {};
+      const bak = async () => karar((await graph(env, c.id, { sorgu: { fields: "messages.limit(12){id,created_time,from,message}" } })).messages?.data ?? [], env.IG_USER_ID, d, simdi);
+      const k = await bak();
+      if (!k) {
+        if (simdi - Date.parse(c.updated_time) > AYAR.bekle) bellek.bakildi.set(c.id, c.updated_time);
+        continue;
+      }
       const gun = new Date(simdi).toISOString().slice(0, 10);
       const adet = d.gun === gun ? d.adet : 0;
       const dolu = adet >= AYAR.gunluk;
-      const kaydet = x => env.DURUM.put(ad, JSON.stringify({ ...d, gun, adet: adet + 1, son: k.son.id, ...x }), { expirationTtl: 7 * 86400 });
+      const yaz = x => { bellek.durum.set(ad, x); return env.DURUM.put(ad, JSON.stringify(x), { expirationTtl: 7 * 86400 }); };
+      const kaydet = x => yaz({ ...d, gun, adet: adet + 1, son: k.son.id, ...x });
       const cevap = dolu ? { metin: "", devret: true } : await uret(env, await urunler(env, simdi), k.gecmis, simdi);
+      if ((await bak())?.son.id !== k.son.id) continue; // cevap hazırlanırken müşteri devam etti ya da biri cevapladı
       let metin = cevap.metin || DEVIR;
       if (cevap.devret && cevap.metin) metin += `\n\n${DEVIR}`;
       if (simdi - (d.tanitim ?? 0) > 24 * SAAT) metin = `${TANITIM}\n\n${metin}`;
@@ -137,7 +145,7 @@ export async function isle(env, simdi = Date.now()) {
         }
       } catch (e) {
         if (bot.length === (d.bot ?? []).length && ilk + 1 < AYAR.deneme)
-          await env.DURUM.put(ad, JSON.stringify({ ...d, deneme: { id: k.son.id, adet: ilk + 1 } }), { expirationTtl: 7 * 86400 });
+          await yaz({ ...d, deneme: { id: k.son.id, adet: ilk + 1 } });
         throw e;
       }
       await kaydet({ ...yeni, bot: bot.slice(-20) });
@@ -150,7 +158,18 @@ export async function isle(env, simdi = Date.now()) {
   return say;
 }
 
+export async function dakika(env, saat = Date.now, uyu = ms => new Promise(r => setTimeout(r, ms))) {
+  const bas = saat(), bellek = { durum: new Map(), bakildi: new Map() };
+  for (let tur = 0; tur < DK / AYAR.aralik; tur++) {
+    const kalan = bas + tur * AYAR.aralik - saat();
+    if (kalan > 0) await uyu(kalan);
+    if (saat() - bas > DK - AYAR.aralik + SN) break; // sonraki dakikanın çalışması devralır
+    const s = await isle(env, saat(), bellek).catch(e => { console.error("bakılamadı:", e.message); return {}; });
+    if (s.cevap || s.hata) console.log(JSON.stringify(s));
+  }
+}
+
 export default {
-  async scheduled(_, env, ctx) { ctx.waitUntil(isle(env).then(s => { if (s.cevap || s.hata) console.log(JSON.stringify(s)); })); },
+  async scheduled(_, env, ctx) { ctx.waitUntil(dakika(env)); },
   async fetch() { return new Response("ok"); },
 };
