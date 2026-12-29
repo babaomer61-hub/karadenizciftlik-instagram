@@ -54,6 +54,14 @@ test("elle yazilmissa susar, Meta'nin hazir cevabindan sonra susmaz", () => {
   assert.equal(karar([msj("1", "m", 900, "a"), msj("2", IG, 600, "elle"), soru], IG, {}, T), null);
   assert.ok(karar([msj("1", "m", 600, "a"), msj("2", IG, 596, "hazır"), soru], IG, {}, T));
 });
+test("hazir cevap soruyu cevaplanmis saymaz, yorumdan giden hazir mesaj susturmaz", () => {
+  const h = "Merhaba, fiyatlar ... Bu cevap otomatik gider.";
+  const k = karar([msj("1", "m", 100, "merhaba"), msj("2", "m", 60, "3 kilo tereyağı"), msj("3", IG, 59, h), msj("4", IG, 59, "")], IG, {}, T);
+  assert.equal(k.son.id, "2"); assert.equal(k.gecmis.at(-1).content, "3 kilo tereyağı");
+  assert.ok(karar([msj("1", IG, 900, h), msj("2", "m", 60, "peki kargo")], IG, {}, T)); // yorumdan başlayan sohbet
+  assert.equal(karar([msj("1", "m", 60, "merhaba"), msj("2", IG, 59, h), msj("3", IG, 30, "elle yazdım")], IG, {}, T), null);
+  assert.equal(karar([msj("1", "m", 60, "a"), msj("2", IG, 59, h)], IG, { son: "1" }, T), null);
+});
 test("taze, eski, fotograf ve bizden gelen son mesajda susar", () => {
   for (const m of [[msj("1", "m", 5, "a")], [msj("1", "m", 7200, "a")], [msj("1", "m", 60, "")], [msj("1", "m", 60, "a"), msj("2", IG, 50, "b")]])
     assert.equal(karar(m, IG, {}, T), null);
