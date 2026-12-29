@@ -28,6 +28,7 @@
   <g:brand>Karadeniz Çiftlik</g:brand>
   <g:google_product_category>429</g:google_product_category>
   <g:product_type>Et &amp; Süt Ürünleri &gt; Peynir Çeşitleri</g:product_type>
+  <g:product_detail><g:section_name>Genel</g:section_name><g:attribute_name>Çeşit</g:attribute_name><g:attribute_value>Telli peynir</g:attribute_value></g:product_detail>
   <g:additional_image_link>https://www.karadenizciftlik.com/img/products/kuymaklik-telli-peynir-2-75c5f0e.webp</g:additional_image_link>
   <g:additional_image_link>https://www.karadenizciftlik.com/img/products/kuymaklik-telli-peynir-3-4a38c61.webp</g:additional_image_link>
 </item>
@@ -42,10 +43,11 @@
 </item>
 <item>
   <g:id>102</g:id>
-  <title>Eski Kars Kaşarı 1 Kg – Tam Yağlı, Olgun</title>
+  <title>Eski Kaşar 1 Kg – Eski Kars Kaşarı</title>
   <g:brand>Karadeniz Çiftlik</g:brand>
   <g:google_product_category>429</g:google_product_category>
   <g:product_type>Et &amp; Süt Ürünleri &gt; Peynir Çeşitleri</g:product_type>
+  <g:product_detail><g:section_name>Genel</g:section_name><g:attribute_name>Çeşit</g:attribute_name><g:attribute_value>Eski kaşar</g:attribute_value></g:product_detail>
   <g:additional_image_link>https://www.karadenizciftlik.com/img/products/eski-kasar-2-4d6122f.webp</g:additional_image_link>
   <g:additional_image_link>https://www.karadenizciftlik.com/img/products/eski-kasar-3-21b689d.webp</g:additional_image_link>
 </item>
@@ -109,6 +111,7 @@
   <g:brand>Karadeniz Çiftlik</g:brand>
   <g:google_product_category>429</g:google_product_category>
   <g:product_type>Et &amp; Süt Ürünleri &gt; Peynir Çeşitleri</g:product_type>
+  <g:product_detail><g:section_name>Genel</g:section_name><g:attribute_name>Çeşit</g:attribute_name><g:attribute_value>Dil peyniri</g:attribute_value></g:product_detail>
   <g:additional_image_link>https://www.karadenizciftlik.com/img/products/dil-peyniri-2-9788d57.webp</g:additional_image_link>
   <g:additional_image_link>https://www.karadenizciftlik.com/img/products/dil-peyniri-3-e5f93a6.webp</g:additional_image_link>
 </item>
@@ -145,6 +148,7 @@
   <g:brand>Karadeniz Çiftlik</g:brand>
   <g:google_product_category>429</g:google_product_category>
   <g:product_type>Et &amp; Süt Ürünleri &gt; Peynir Çeşitleri</g:product_type>
+  <g:product_detail><g:section_name>Genel</g:section_name><g:attribute_name>Çeşit</g:attribute_name><g:attribute_value>Kolot peyniri</g:attribute_value></g:product_detail>
   <g:additional_image_link>https://www.karadenizciftlik.com/img/products/kolot-peyniri-2-5427941.webp</g:additional_image_link>
   <g:additional_image_link>https://www.karadenizciftlik.com/img/products/kolot-peyniri-3-a24a834.webp</g:additional_image_link>
 </item>
@@ -190,6 +194,7 @@
   <g:brand>Karadeniz Çiftlik</g:brand>
   <g:google_product_category>429</g:google_product_category>
   <g:product_type>Et &amp; Süt Ürünleri &gt; Peynir Çeşitleri</g:product_type>
+  <g:product_detail><g:section_name>Genel</g:section_name><g:attribute_name>Çeşit</g:attribute_name><g:attribute_value>Tulum peyniri</g:attribute_value></g:product_detail>
   <g:additional_image_link>https://www.karadenizciftlik.com/img/products/tulum-peyniri-500-2-1751add.webp</g:additional_image_link>
   <g:additional_image_link>https://www.karadenizciftlik.com/img/products/tulum-peyniri-500-3-52e1372.webp</g:additional_image_link>
 </item>
@@ -222,7 +227,7 @@
 </item>
 <item>
   <g:id>135</g:id>
-  <title>El Yapımı Katkısız İncir Reçeli 500 Gr</title>
+  <title>İncir Reçeli 500 Gr – El Yapımı</title>
   <g:brand>Karadeniz Çiftlik</g:brand>
   <g:google_product_category>2188</g:google_product_category>
   <g:product_type>Bal &amp; Pekmezler &gt; Pekmez, Reçel ve Özler</g:product_type>
@@ -289,6 +294,7 @@
   <g:brand>Karadeniz Çiftlik</g:brand>
   <g:google_product_category>429</g:google_product_category>
   <g:product_type>Et &amp; Süt Ürünleri &gt; Peynir Çeşitleri</g:product_type>
+  <g:product_detail><g:section_name>Genel</g:section_name><g:attribute_name>Çeşit</g:attribute_name><g:attribute_value>Eski kaşar</g:attribute_value></g:product_detail>
   <g:additional_image_link>https://www.karadenizciftlik.com/img/products/eski-kasar-500-2-514e074.webp</g:additional_image_link>
   <g:additional_image_link>https://www.karadenizciftlik.com/img/products/eski-kasar-500-3-a2d724f.webp</g:additional_image_link>
 </item>
@@ -357,6 +363,7 @@
   <g:brand>Karadeniz Çiftlik</g:brand>
   <g:google_product_category>429</g:google_product_category>
   <g:product_type>Et &amp; Süt Ürünleri &gt; Peynir Çeşitleri</g:product_type>
+  <g:product_detail><g:section_name>Genel</g:section_name><g:attribute_name>Çeşit</g:attribute_name><g:attribute_value>Tulum peyniri</g:attribute_value></g:product_detail>
   <g:additional_image_link>https://www.karadenizciftlik.com/img/products/tulum-peyniri-1000-2-7a76110.webp</g:additional_image_link>
   <g:additional_image_link>https://www.karadenizciftlik.com/img/products/tulum-peyniri-1000-3-720574a.webp</g:additional_image_link>
 </item>
@@ -420,6 +427,7 @@
   <g:brand>Karadeniz Çiftlik</g:brand>
   <g:google_product_category>429</g:google_product_category>
   <g:product_type>Et &amp; Süt Ürünleri &gt; Peynir Çeşitleri</g:product_type>
+  <g:product_detail><g:section_name>Genel</g:section_name><g:attribute_name>Çeşit</g:attribute_name><g:attribute_value>İnek peyniri (sert)</g:attribute_value></g:product_detail>
 </item>
 <item>
   <g:id>216</g:id>
@@ -498,6 +506,7 @@
   <g:brand>Karadeniz Çiftlik</g:brand>
   <g:google_product_category>429</g:google_product_category>
   <g:product_type>Et &amp; Süt Ürünleri &gt; Peynir Çeşitleri</g:product_type>
+  <g:product_detail><g:section_name>Genel</g:section_name><g:attribute_name>Çeşit</g:attribute_name><g:attribute_value>Taze kaşar</g:attribute_value></g:product_detail>
   <g:additional_image_link>https://www.karadenizciftlik.com/img/products/taze-kasar-peyniri-2-c82a493.webp</g:additional_image_link>
   <g:additional_image_link>https://www.karadenizciftlik.com/img/products/taze-kasar-peyniri-3-ab4a93f.webp</g:additional_image_link>
 </item>
@@ -525,6 +534,7 @@
   <g:brand>Karadeniz Çiftlik</g:brand>
   <g:google_product_category>429</g:google_product_category>
   <g:product_type>Et &amp; Süt Ürünleri &gt; Peynir Çeşitleri</g:product_type>
+  <g:product_detail><g:section_name>Genel</g:section_name><g:attribute_name>Çeşit</g:attribute_name><g:attribute_value>Varil peyniri</g:attribute_value></g:product_detail>
   <g:additional_image_link>https://www.karadenizciftlik.com/img/products/yayla-varil-peyniri-2-2b2eead.webp</g:additional_image_link>
   <g:additional_image_link>https://www.karadenizciftlik.com/img/products/yayla-varil-peyniri-3-9fb63e1.webp</g:additional_image_link>
 </item>
@@ -534,6 +544,7 @@
   <g:brand>Karadeniz Çiftlik</g:brand>
   <g:google_product_category>429</g:google_product_category>
   <g:product_type>Et &amp; Süt Ürünleri &gt; Peynir Çeşitleri</g:product_type>
+  <g:product_detail><g:section_name>Genel</g:section_name><g:attribute_name>Çeşit</g:attribute_name><g:attribute_value>Aho (eski) peyniri</g:attribute_value></g:product_detail>
   <g:additional_image_link>https://www.karadenizciftlik.com/img/products/aho-peyniri-2-614323a.webp</g:additional_image_link>
   <g:additional_image_link>https://www.karadenizciftlik.com/img/products/aho-peyniri-3-2f0468c.webp</g:additional_image_link>
 </item>
@@ -543,6 +554,7 @@
   <g:brand>Karadeniz Çiftlik</g:brand>
   <g:google_product_category>429</g:google_product_category>
   <g:product_type>Et &amp; Süt Ürünleri &gt; Peynir Çeşitleri</g:product_type>
+  <g:product_detail><g:section_name>Genel</g:section_name><g:attribute_name>Çeşit</g:attribute_name><g:attribute_value>Az tuzlu tulum peyniri</g:attribute_value></g:product_detail>
   <g:additional_image_link>https://www.karadenizciftlik.com/img/products/az-tuzlu-tulum-peyniri-2-26817e3.webp</g:additional_image_link>
   <g:additional_image_link>https://www.karadenizciftlik.com/img/products/az-tuzlu-tulum-peyniri-3-f5efa96.webp</g:additional_image_link>
 </item>
@@ -570,6 +582,7 @@
   <g:brand>Karadeniz Çiftlik</g:brand>
   <g:google_product_category>429</g:google_product_category>
   <g:product_type>Et &amp; Süt Ürünleri &gt; Peynir Çeşitleri</g:product_type>
+  <g:product_detail><g:section_name>Genel</g:section_name><g:attribute_name>Çeşit</g:attribute_name><g:attribute_value>Minci (çökelek)</g:attribute_value></g:product_detail>
   <g:additional_image_link>https://www.karadenizciftlik.com/img/products/minci-cokelek-2-72475ff.webp</g:additional_image_link>
   <g:additional_image_link>https://www.karadenizciftlik.com/img/products/minci-cokelek-3-1df6464.webp</g:additional_image_link>
 </item>
@@ -650,6 +663,7 @@
   <g:brand>Karadeniz Çiftlik</g:brand>
   <g:google_product_category>429</g:google_product_category>
   <g:product_type>Et &amp; Süt Ürünleri &gt; Peynir Çeşitleri</g:product_type>
+  <g:product_detail><g:section_name>Genel</g:section_name><g:attribute_name>Çeşit</g:attribute_name><g:attribute_value>Kurut (keş) peyniri</g:attribute_value></g:product_detail>
   <g:additional_image_link>https://www.karadenizciftlik.com/img/products/kurut-peyniri-3-fb13955.webp</g:additional_image_link>
 </item>
 <item>

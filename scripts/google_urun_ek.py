@@ -5,6 +5,10 @@ geliyor, basliklar da tamami buyuk harf. Bu betik eksikleri sitedeki urun
 sayfalarindan tamamlar ve merchant/urun-ek.xml dosyasina yazar. Fiyat ve stok
 bilerek yazilmaz: onlar her zaman SoftTr dosyasindan gelir.
 
+Ikinci dosya merchant/dukkan-stok.xml, Arakli dukkaninin yerel envanteridir. Omer
+sitede satilan urunlerin dukkanda da ayni fiyatla bulundugunu bildirdi (29 Aralik
+2026). Fiyat yazilmadigi icin Google urunun internet fiyatini kullanir.
+
 Kullanim: python scripts/google_urun_ek.py
 """
 import html
@@ -20,6 +24,11 @@ from xml.sax.saxutils import escape
 KAYNAK = "https://www.karadenizciftlik.com/xmlexport/export.php?id=1&source=softtr"
 GORSEL = "https://www.karadenizciftlik.com/img/products/"
 HEDEF = Path(__file__).resolve().parent.parent / "merchant" / "urun-ek.xml"
+STOK_HEDEF = HEDEF.with_name("dukkan-stok.xml")
+MAGAZA_KODU = "17184509391979287845"   # Google Isletme Profili Yoneticisi'ndeki kod
+# Hazir paketler yalniz internette satilir. Urun sayfasindaki "dukkanimizda stokta"
+# satiri da ayni kurala bakar (KC KUSURSUZ blogu, urun()).
+YALNIZ_INTERNET = re.compile(r"paket|kampanya")
 G = "{http://base.google.com/ns/1.0}"
 EN_COK_FOTO = 10
 
@@ -151,10 +160,30 @@ def urun(item):
     return "<item>\n  " + "\n  ".join(s) + "\n</item>", len(fotolar)
 
 
+def dukkan_stok(items):
+    satirlar = [
+        f"<item><g:id>{escape(i.findtext(G + 'id').strip())}</g:id>"
+        f"<g:store_code>{MAGAZA_KODU}</g:store_code>"
+        "<g:availability>in_stock</g:availability></item>"
+        for i in items
+        if (i.findtext(G + "availability") or "").strip().replace("_", " ") == "in stock"
+        and not YALNIZ_INTERNET.search(i.findtext("link") or "")
+    ]
+    STOK_HEDEF.write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">\n<channel>\n'
+        "<title>Karadeniz Çiftlik Araklı dükkanı stok</title>\n"
+        "<link>https://www.karadenizciftlik.com/</link>\n"
+        "<description>Dükkanda satılan ürünler</description>\n"
+        + "\n".join(satirlar) + "\n</channel>\n</rss>\n", encoding="utf-8")
+    print(f"{len(satirlar)} urun dukkan stokuna yazildi.")
+
+
 def main():
     items = list(ET.fromstring(indir(KAYNAK)).iter("item"))
     if len(items) < 50:
         sys.exit(f"Urun dosyasinda yalniz {len(items)} urun var, eski dosya korunuyor.")
+    dukkan_stok(items)
     with ThreadPoolExecutor(3) as havuz:
         sonuc = list(havuz.map(urun, items))
     if sum(1 for _, n in sonuc if n) < len(items) // 2:

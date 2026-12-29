@@ -26,7 +26,7 @@ jobs:
         run: |
           git config user.name "instagram-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add merchant/urun-ek.xml
+          git add merchant/urun-ek.xml merchant/dukkan-stok.xml
           if git diff --cached --quiet; then echo "Degisiklik yok"; exit 0; fi
           git commit -m "Google ek urun bilgileri guncellendi"
           for n in 1 2 3; do git pull --rebase && git push && exit 0; sleep 10; done
