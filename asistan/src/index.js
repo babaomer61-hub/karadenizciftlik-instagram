@@ -42,20 +42,17 @@ export async function urunler(env, simdi) {
 
 // Sohbete cevap verilecek mi? Verilecekse müşterinin cevapsız mesajlarını döndürür.
 export function karar(mesajlar, ig, durum, simdi) {
-  const m = [...mesajlar].sort((a, b) => Date.parse(a.created_time) - Date.parse(b.created_time));
-  const son = m.at(-1), biz = x => x.from?.id === ig;
-  if (!son?.from?.id || biz(son) || durum.son === son.id) return null;
+  const m = [...mesajlar].sort((a, b) => Date.parse(a.created_time) - Date.parse(b.created_time)), biz = x => x.from?.id === ig;
+  // Business Suite'in hazır cevapları "otomatik gider" diye biter; cevap da elle yazılmış da sayılmaz, soru yine cevaplanır.
+  const cabuk = i => { const o = m.slice(0, i).findLast(y => !biz(y)); return Boolean(o) && Date.parse(m[i].created_time) - Date.parse(o.created_time) <= AYAR.otomatik; };
+  const hazir = (x, i) => biz(x) && !durum.bot?.includes(x.id) && (/otomatik gider/i.test(x.message ?? "") || (!x.message?.trim() && cabuk(i)));
+  const cevabimiz = m.findLastIndex((x, i) => biz(x) && !hazir(x, i)), sonSoru = m.findLastIndex(x => !biz(x)), son = m[sonSoru];
+  if (!son?.from?.id || cevabimiz > sonSoru || durum.son === son.id) return null;
   const yas = simdi - Date.parse(son.created_time);
   if (yas < AYAR.bekle || yas > AYAR.enEski || simdi < (durum.sus ?? 0)) return null;
-  const elle = m.some((x, i) => {
-    if (!biz(x) || durum.bot?.includes(x.id) || simdi - Date.parse(x.created_time) > AYAR.insan) return false;
-    const once = m.slice(0, i).findLast(y => !biz(y));
-    return !once || Date.parse(x.created_time) - Date.parse(once.created_time) > AYAR.otomatik;
-  });
-  if (elle) return null;
-  const bekleyen = m.slice(m.findLastIndex(biz) + 1).filter(x => x.message?.trim());
-  if (!bekleyen.length) return null; // fotoğraf, beğeni, hikâye paylaşımı: insana kalır
-  return { son, kisi: son.from.id, gecmis: m.filter(x => x.message?.trim()).map(x => ({ role: biz(x) ? "assistant" : "user", content: x.message.slice(0, 600) })) };
+  if (m.some((x, i) => biz(x) && !hazir(x, i) && !cabuk(i) && !durum.bot?.includes(x.id) && simdi - Date.parse(x.created_time) <= AYAR.insan)) return null; // elle yazılmış
+  if (!m.slice(cevabimiz + 1).some(x => !biz(x) && x.message?.trim())) return null; // fotoğraf, beğeni, hikâye paylaşımı: insana kalır
+  return { son, kisi: son.from.id, gecmis: m.slice(0, sonSoru + 1).filter(x => x.message?.trim()).map(x => ({ role: biz(x) ? "assistant" : "user", content: x.message.slice(0, 600) })) };
 }
 
 const sayi = s => parseFloat(s.replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", "."));
