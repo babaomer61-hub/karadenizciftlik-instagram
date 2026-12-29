@@ -1,0 +1,16 @@
+{
+  "name": "karadeniz-instagram-asistan",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "triggers": { "crons": ["* * * * *"] },
+  "ai": { "binding": "AI" },
+  "kv_namespaces": [{ "binding": "DURUM" }],
+  "vars": {
+    // kapali: hiç cevap vermez. deneme: yalnız DENEME_HESAPLARI. canli: bütün müşteriler.
+    "MOD": "deneme",
+    "DENEME_HESAPLARI": "karadenizciftlik_arakli",
+    "MODEL": "@cf/google/gemma-4-26b-a4b-it",
+    "IG_USER_ID": "17841402950069228"
+  }
+}

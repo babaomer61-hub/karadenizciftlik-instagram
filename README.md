@@ -54,3 +54,14 @@ Actions > "Instagram akisini guncelle" > Run workflow.
 - Aynı metin son 3 günde başka bir yoldan paylaşıldıysa atlanır. Hikâyede metin olmadığı için bu kontrol yapılamaz; aynı hikâyeyi iki yerde birden zamanlamayın.
 - Bu depo herkese açıktır: plan ve medya paylaşım saatinden önce de görülebilir.
 - `IG_TOKEN` anahtarında `instagram_content_publish` izni olmalıdır. Her PR'da "Denetim" çalışması bunu paylaşım yapmadan kontrol eder.
+
+## Mesaj asistanı (`asistan/`)
+
+Instagram mesajlarını yapay zekâyla cevaplar. Cloudflare Workers üzerinde her dakika çalışır; ücretsiz planda günde 10.000 yapay zekâ birimi vardır.
+
+- Fiyatları sitedeki ürün listesinden saat başı alır. Listede olmayan bir tutar ya da yabancı bir link yazarsa mesaj gönderilmez, sohbet ekibe bırakılır.
+- Sohbette biri elle yazdıysa 3 saat, ekibe bırakılan sohbette 12 saat susar. Kişi başına günde en çok 15 cevap verir.
+- Mesaj içeriğini saklamaz ve kayda yazmaz.
+- `wrangler.jsonc` içindeki `MOD`: `kapali`, `deneme` (yalnız `DENEME_HESAPLARI`), `canli`.
+- Gerekli sırlar: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `IG_TOKEN`. İlk ikisi yoksa kurulum atlanır.
+- `canli` yapılmadan önce Business Suite'teki karşılama ve "Mesaj:" cevapları kapatılmalı, yoksa asistan onların cevapladığı mesaja karışmaz.
