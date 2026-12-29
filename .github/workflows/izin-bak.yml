@@ -1,0 +1,33 @@
+name: Izin bak (gecici)
+on:
+  push:
+    branches: [claude/project-thread-3t7ncm]
+permissions:
+  contents: read
+jobs:
+  bak:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Yalniz izin adlari ve sayi yazar, mesaj icerigi yazmaz
+        env:
+          T: ${{ secrets.IG_TOKEN }}
+        run: |
+          python3 - <<'P'
+          import json,os,urllib.request,urllib.parse,urllib.error
+          G="https://graph.facebook.com/v26.0/"
+          def g(p,t,**q):
+              r=urllib.request.Request(G+p+"?"+urllib.parse.urlencode(q),headers={"Authorization":"Bearer "+t})
+              try: return json.load(urllib.request.urlopen(r,timeout=30))
+              except urllib.error.HTTPError as e:
+                  m=json.load(e).get("error",{}); return {"hata":m.get("code"),"alt":m.get("error_subcode"),"mesaj":m.get("message","")[:200]}
+          T=os.environ["T"]
+          p=g("me/permissions",T)
+          print("izinler",[x["permission"] for x in p.get("data",[]) if x["status"]=="granted"] or p)
+          a=g("me/accounts",T,fields="id,tasks,access_token")
+          print("sayfa sayisi",len(a.get("data",[])),a.get("mesaj",""))
+          for s in a.get("data",[]):
+              print("gorevler",s.get("tasks"))
+              c=g(s["id"]+"/conversations",s["access_token"],platform="instagram",fields="id",limit=25)
+              print("sohbet sayisi",len(c["data"]) if "data" in c else c)
+          P
