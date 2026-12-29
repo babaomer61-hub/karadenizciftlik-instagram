@@ -63,5 +63,5 @@ Instagram mesajlarını yapay zekâyla cevaplar. Cloudflare Workers üzerinde he
 - Sohbette biri elle yazdıysa 3 saat, ekibe bırakılan sohbette 12 saat susar. Kişi başına günde en çok 15 cevap verir.
 - Mesaj içeriğini saklamaz ve kayda yazmaz.
 - `wrangler.jsonc` içindeki `MOD`: `kapali`, `deneme` (yalnız `DENEME_HESAPLARI`), `canli`.
-- Gerekli sırlar: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `IG_TOKEN`. İlk ikisi yoksa kurulum atlanır.
+- Gerekli sırlar: `IG_TOKEN` ve `CLOUDFLARE_API_TOKEN` (Workers Scripts Edit, Workers KV Storage Edit, Workers AI Read, Account Settings Read). Cloudflare anahtarı yoksa kurulum atlanır.
 - `canli` yapılmadan önce Business Suite'teki karşılama ve "Mesaj:" cevapları kapatılmalı, yoksa asistan onların cevapladığı mesaja karışmaz.
