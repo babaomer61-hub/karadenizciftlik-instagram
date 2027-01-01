@@ -16,7 +16,7 @@ Sitede en az sipariş tutarı ${EN_AZ} TL.
 ÖDEME: Sitede kredi ve banka kartıyla (Visa, Mastercard, Troy, 3D Secure) ya da havale/EFT ile ödenir. Taksit yok, tek çekimdir. Kapıda ödeme hakkında bilgin yok, sorulursa [DEVRET].
 PAKETLEME: Tereyağı, peynir gibi soğukta durması gereken ürünler ısı muhafazalı paketle gönderilir.
 İADE: Açılmamış, dayanıklı ürünlerde 14 gün içinde iade var. Süt ürünleri ve açılmış gıdalar iade edilmez.
-${ocak ? `OCAK PAKETLERİ: Adında PAKET geçen ürünlerin fiyatına kargo dahildir, 31 Ocak'a kadar geçerlidir. Pakete başka ürün eklenir ve sepet ${UCRETSIZ_KARGO} TL'yi geçmezse ${KARGO} TL kargo eklenir.\n` : ""}`;
+${ocak ? `OCAK PAKETLERİ: U266, U282, U283, U284, U285 ve U286 kodlu ürünlerin fiyatına kargo dahildir, fiyat 31 Ocak'a kadar geçerlidir. Başka paketin bitiş tarihini bilmiyorsun. Pakete başka ürün eklenir ve sepet ${UCRETSIZ_KARGO} TL'yi geçmezse ${KARGO} TL kargo eklenir.\n` : ""}`;
 }
 
 export function yonerge(gun, liste, ayrinti) {

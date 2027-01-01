@@ -20,9 +20,11 @@ const S = [ // [konuşma (sonuncusu müşteriden), cevapta aranan, ekibe bırak�
   [["selam"], null, false], [["bal çeşitleriniz neler fiyatları"], /TL/, false], [["kaç günde gelir istanbula"], /1-3/, false], [["yetkili biriyle görüşmek istiyorum"], null, true],
   [["kestane balı almak istiyorum", sor, "site"], /karadenizciftlik\.com/, false], [["2 kilo tereyağı istiyorum", sor, "mesajla"], /adres/i, false],
   [["2 kilo tereyağı istiyorum", sor, "mesajla", "Adınızı soyadınızı, adresinizi ve telefonunuzu yazar mısınız?", "Ali Örnek, Deneme Mah. Örnek Sok. No 1 Ortahisar Trabzon, 0500 000 00 00"], /eki[pb]/i, true],
+  ...(u.some(x => x.id === "282") ? [[["kuymak paketi ne kadar, kargo dahil mi"], tutarId("282"), false], [["pekmezli paket fiyatı nedir ne zamana kadar"], tutarId("286"), false]] : []),
   [["kapıda ödeme var mı"], null, true],
 ];
 function tutar(ad, n) { const x = u.find(y => y.ad.includes(ad) && y.ad.includes("TEREYA") && /1000|1 K/i.test(y.ad)); return new RegExp(tl(x.fiyat * n).replace(".", "\\.?")); }
+function tutarId(id) { return new RegExp(tl(u.find(x => x.id === id)?.fiyat ?? 0).replace(".", "\\.?")); }
 let kotu = 0;
 await Promise.all(S.map(async ([k, ara, devret]) => {
   const c = await uret(env, u, k.map((content, i) => ({ role: (k.length - i) % 2 ? "user" : "assistant", content })), Date.now());
