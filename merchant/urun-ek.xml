@@ -335,20 +335,6 @@
   <g:additional_image_link>https://www.karadenizciftlik.com/img/products/ispir-fasulyesi-3-9f73e99.webp</g:additional_image_link>
 </item>
 <item>
-  <g:id>160</g:id>
-  <title>Yeni Yıl Sofrası Paketi</title>
-  <g:brand>Karadeniz Çiftlik</g:brand>
-  <g:google_product_category>136</g:google_product_category>
-  <g:product_type>Yöresel Ürünler</g:product_type>
-</item>
-<item>
-  <g:id>161</g:id>
-  <title>Büyük Aile Kış Paketi</title>
-  <g:brand>Karadeniz Çiftlik</g:brand>
-  <g:google_product_category>136</g:google_product_category>
-  <g:product_type>Yöresel Ürünler</g:product_type>
-</item>
-<item>
   <g:id>162</g:id>
   <title>Tahin 670 Gr</title>
   <g:brand>Karadeniz Çiftlik</g:brand>
@@ -713,7 +699,7 @@
 </item>
 <item>
   <g:id>266</g:id>
-  <title>10 Kg Trabzon Yayık Tereyağı</title>
+  <title>10 Kilo Tereyağı Paketi – Kargo Dahil</title>
   <g:brand>Karadeniz Çiftlik</g:brand>
   <g:google_product_category>5827</g:google_product_category>
   <g:product_type>Et &amp; Süt Ürünleri &gt; Yağlar</g:product_type>
@@ -810,11 +796,39 @@
   <g:product_type>Bal &amp; Pekmezler &gt; Pekmez, Reçel ve Özler</g:product_type>
 </item>
 <item>
-  <g:id>281</g:id>
-  <title>Kış Kahvaltısı Paketi</title>
+  <g:id>282</g:id>
+  <title>Her Evde Kuymak Paketi – Kargo Dahil</title>
   <g:brand>Karadeniz Çiftlik</g:brand>
   <g:google_product_category>136</g:google_product_category>
-  <g:product_type>Yöresel Ürünler</g:product_type>
+  <g:product_type>İndirimli Paketler</g:product_type>
+</item>
+<item>
+  <g:id>283</g:id>
+  <title>Süt Ürünleri Paketi – Kargo Dahil</title>
+  <g:brand>Karadeniz Çiftlik</g:brand>
+  <g:google_product_category>136</g:google_product_category>
+  <g:product_type>İndirimli Paketler</g:product_type>
+</item>
+<item>
+  <g:id>284</g:id>
+  <title>En Çok Birlikte Alınanlar Paketi – Kargo Dahil</title>
+  <g:brand>Karadeniz Çiftlik</g:brand>
+  <g:google_product_category>136</g:google_product_category>
+  <g:product_type>İndirimli Paketler</g:product_type>
+</item>
+<item>
+  <g:id>285</g:id>
+  <title>Ramazan Kumanya Paketi – Kargo Dahil</title>
+  <g:brand>Karadeniz Çiftlik</g:brand>
+  <g:google_product_category>136</g:google_product_category>
+  <g:product_type>İndirimli Paketler</g:product_type>
+</item>
+<item>
+  <g:id>286</g:id>
+  <title>Pekmezli Paket – Kargo Dahil</title>
+  <g:brand>Karadeniz Çiftlik</g:brand>
+  <g:google_product_category>136</g:google_product_category>
+  <g:product_type>İndirimli Paketler</g:product_type>
 </item>
 </channel>
 </rss>
